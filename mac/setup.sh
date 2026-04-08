@@ -146,10 +146,11 @@ printf "\n"
 # ── 4. Dotfiles ───────────────────────────────────────────────────────────────
 printf "  ${BOLD}Dotfiles${RESET}\n"
 
-mkdir -p "$HOME/.config"
-backup_and_copy "$REPO_ROOT/dotfiles/.zshrc"            "$HOME/.zshrc"
-backup_and_copy "$REPO_ROOT/dotfiles/starship.toml"     "$HOME/.config/starship.toml"
-backup_and_copy "$REPO_ROOT/dotfiles/.gitignore_global" "$HOME/.gitignore_global"
+mkdir -p "$HOME/.config" "$HOME/Library/Application Support/Code/User"
+backup_and_copy "$REPO_ROOT/dotfiles/.zshrc"              "$HOME/.zshrc"
+backup_and_copy "$REPO_ROOT/dotfiles/starship.toml"       "$HOME/.config/starship.toml"
+backup_and_copy "$REPO_ROOT/dotfiles/.gitignore_global"   "$HOME/.gitignore_global"
+backup_and_copy "$REPO_ROOT/dotfiles/vscode-settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
 
 printf "\n"
 
