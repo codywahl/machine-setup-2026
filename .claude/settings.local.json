@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x:*)",
+      "Bash(bash -n /home/codywahl/code/machine-setup-2026/linux/setup.sh)",
+      "Bash(bash -n /home/codywahl/code/machine-setup-2026/mac/setup.sh)",
+      "Bash(git:*)"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# This file is a reference template. The setup scripts configure git directly
+# via `git config --global` rather than copying this file, so name and email
+# are prompted at runtime and never hardcoded here.
+#
+# Resulting ~/.gitconfig will contain these settings:
+#
+# [user]
+#     name  = <prompted at setup time>
+#     email = <prompted at setup time>
+# [core]
+#     editor      = nano
+#     excludesfile = ~/.gitignore_global
+# [init]
+#     defaultBranch = main
+# [pull]
+#     rebase = true

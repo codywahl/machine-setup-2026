@@ -1,0 +1,10 @@
+# ── Mac-only casks ────────────────────────────────────────────────────────────
+# Brew formulas shared with Linux live in shared/Brewfile.
+cask "cursor"
+cask "gcloud-cli"
+cask "font-fira-code-nerd-font"
+cask "font-geist-mono-nerd-font"
+cask "font-hackgen-nerd"
+cask "font-jetbrains-mono-nerd-font"
+cask "font-monaspice-nerd-font"
+cask "visual-studio-code"

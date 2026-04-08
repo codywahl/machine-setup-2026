@@ -1,0 +1,3 @@
+# Personal brew formulas (Mac + Linux).
+# Mac-only personal casks live in mac/Brewfile.personal.
+# Add cross-platform personal CLI tools here if needed.

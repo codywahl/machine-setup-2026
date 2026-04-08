@@ -1,0 +1,5 @@
+# Personal apps — installed only when setup.sh is run with --personal
+cask "discord"
+cask "steam"
+
+# Note: GeForce Experience is Windows-only and has no macOS equivalent.
