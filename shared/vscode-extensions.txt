@@ -1,0 +1,36 @@
+# VSCode extensions installed by mac/setup.sh and linux/setup.sh
+# One extension ID per line. Lines starting with # are ignored.
+
+# Git
+eamodio.gitlens
+
+# Formatting / linting
+esbenp.prettier-vscode
+streetsidesoftware.code-spell-checker
+
+# CI/CD
+github.vscode-github-actions
+
+# Containers
+ms-vscode-remote.remote-containers
+
+# Frameworks
+svelte.svelte-vscode
+astro-build.astro-vscode
+
+# Testing
+firsttris.vscode-jest-runner
+
+# CI/CD
+github.vscode-github-actions
+
+# Diagramming
+MermaidChart.vscode-mermaid-chart
+
+# Database
+mtxr.sqltools
+
+# Themes
+enkia.tokyo-night
+qufiwefefwoyn.kanagawa
+teabyii.ayu

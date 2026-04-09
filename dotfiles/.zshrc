@@ -24,7 +24,7 @@ fi
 
 # ── Tab completion (before anything that needs it) ───────────────────────────
 fpath+="$(brew --prefix)/share/zsh-completions"
-autoload -Uz compinit && compinit
+autoload -Uz compinit && compinit -u
 autoload -Uz bashcompinit && bashcompinit
 
 # ── zsh plugins ──────────────────────────────────────────────────────────────

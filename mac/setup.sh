@@ -127,7 +127,21 @@ fi
 
 printf "\n"
 
-# ── 3. Default shell → zsh ────────────────────────────────────────────────────
+# ── 3. zsh completion permissions ────────────────────────────────────────────
+printf "  ${BOLD}zsh completions${RESET}\n"
+
+# zsh refuses to load completions from group-writable directories.
+# Homebrew sometimes installs these with g+w, causing compinit warnings.
+for d in "$(brew --prefix)/share/zsh" "$(brew --prefix)/share/zsh-completions"; do
+  if [[ -d "$d" ]]; then
+    chmod -R go-w "$d"
+    print_ok "Fixed permissions: $d"
+  fi
+done
+
+printf "\n"
+
+# ── 4. Default shell → zsh ────────────────────────────────────────────────────
 printf "  ${BOLD}Shell${RESET}\n"
 
 ZSH_PATH="$(brew --prefix)/bin/zsh"
@@ -143,7 +157,7 @@ fi
 
 printf "\n"
 
-# ── 4. Dotfiles ───────────────────────────────────────────────────────────────
+# ── 5. Dotfiles ───────────────────────────────────────────────────────────────
 printf "  ${BOLD}Dotfiles${RESET}\n"
 
 mkdir -p "$HOME/.config" "$HOME/Library/Application Support/Code/User"
@@ -154,7 +168,7 @@ backup_and_copy "$REPO_ROOT/dotfiles/vscode-settings.json" "$HOME/Library/Applic
 
 printf "\n"
 
-# ── 5. Git config ─────────────────────────────────────────────────────────────
+# ── 6. Git config ─────────────────────────────────────────────────────────────
 printf "  ${BOLD}Git${RESET}\n"
 
 GIT_NAME="$(git config --global user.name 2>/dev/null || true)"
@@ -178,8 +192,15 @@ print_ok "Git configured for $GIT_NAME <$GIT_EMAIL>"
 
 printf "\n"
 
-# ── 6. VSCode extensions ──────────────────────────────────────────────────────
+# ── 7. VSCode extensions ──────────────────────────────────────────────────────
 printf "  ${BOLD}VSCode extensions${RESET}\n"
+
+# Homebrew cask installs VSCode as a .app but does not symlink `code` into PATH.
+# Add the bundled CLI so the extension installer can find it.
+VSCODE_CLI="/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+if [[ -d "$VSCODE_CLI" ]] && ! command -v code &>/dev/null; then
+  export PATH="$VSCODE_CLI:$PATH"
+fi
 
 if command -v code &>/dev/null; then
   INSTALLED_EXTS="$(code --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')"

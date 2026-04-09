@@ -1,5 +1,5 @@
 format = """
-$directory$git_branch$git_status $gcloud
+$directory$git_branch$git_status ${custom.gcloud}
 $custom$character"""
 
 [custom.symbol]
@@ -34,8 +34,14 @@ modified = "$count"
 staged = "+$count"
 
 [gcloud]
+disabled = true
+
+[custom.gcloud]
+command = 'active=$(cat ~/.config/gcloud/active_config 2>/dev/null || echo default); grep -m1 "^project" ~/.config/gcloud/configurations/config_$active 2>/dev/null | cut -d= -f2 | tr -d " "'
+when = '[[ "$PWD" == "$HOME/code"* ]]'
 style = "#565f89"
-format = '[\($project\)]($style) '
+format = '[⬡ $output]($style) '
+shell = ["zsh"]
 
 [nodejs]
 disabled = true

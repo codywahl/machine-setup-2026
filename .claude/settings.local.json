@@ -4,7 +4,11 @@
       "Bash(chmod +x:*)",
       "Bash(bash -n /home/codywahl/code/machine-setup-2026/linux/setup.sh)",
       "Bash(bash -n /home/codywahl/code/machine-setup-2026/mac/setup.sh)",
-      "Bash(git:*)"
+      "Bash(git:*)",
+      "Bash(code:*)",
+      "Read(//Users/codywahl/.config/gcloud/**)",
+      "Read(//Users/codywahl/.config/gcloud/configurations/**)",
+      "Bash(gcloud config:*)"
     ]
   }
 }
